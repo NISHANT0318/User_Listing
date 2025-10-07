@@ -7,6 +7,7 @@ import * as yup from "yup";
 
 const schema = yup.object().shape({
     name: yup.string().required("Name is required"),
+    lastName:yup.string().required("Last name is required"),
     email: yup.string().email("Enter a valid email").required("Email is required"),
     company: yup.string().required("Company is required"),
     city: yup.string().required("City is required"),
@@ -34,6 +35,7 @@ export default function AddUser() {
         const newUser = {
             id: Date.now(),
             name: data.name,
+            lastName:data.lastName,
             email: data.email,
             company: { name: data.company },
             address: {
@@ -59,6 +61,15 @@ export default function AddUser() {
                         <input type="text" id="name" name="name" placeholder="Enter name"
                             className="w-full px-4 py-2 border rounded-lg"  {...register("name")} />
                         {errors.name && (<p className="text-red-500 text-sm">{errors.name.message}</p>)}
+                    </div>
+                </div>
+
+                <div className="flex items-center ">
+                    <label htmlFor="lastName" className="w-24 font-medium">Last Name</label>
+                    <div className="flex-1">
+                        <input type="text" id="lastName" name="lastName" placeholder="Enter Last name"
+                            className="w-full px-4 py-2 border rounded-lg"  {...register("lastName")} />
+                        {errors.lastName && (<p className="text-red-500 text-sm">{errors.lastName.message}</p>)}
                     </div>
                 </div>
 
